@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>Ayna Modu · MahremAR</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body class="ar-body mirror">
+  <div id="ar" aria-hidden="true"></div>
+
+  <div class="overlay" id="hud" hidden>
+    <div class="hud-top">
+      <a class="btn small" href="index.html" data-i18n="nav.back">Geri</a>
+      <div class="title" data-i18n="mirror.title">Ayna Modu</div>
+      <div class="chip" id="status" role="status"><span class="dot"></span><span id="statusText"></span></div>
+    </div>
+    <div class="spacer"></div>
+    <section class="sheet" id="panel" aria-live="off">
+      <div class="gauges">
+        <div class="gauge"><span data-i18n="mirror.yaw"></span><div class="bar"><div class="fill" id="gYaw"></div></div><span class="val" id="vYaw">0°</span></div>
+        <div class="gauge"><span data-i18n="mirror.pitch"></span><div class="bar"><div class="fill" id="gPitch"></div></div><span class="val" id="vPitch">0°</span></div>
+        <div class="gauge"><span data-i18n="mirror.roll"></span><div class="bar"><div class="fill" id="gRoll"></div></div><span class="val" id="vRoll">0°</span></div>
+      </div>
+      <canvas id="spark" width="600" height="112" aria-hidden="true"></canvas>
+      <div class="stats">
+        <div class="stat"><b id="sSpeed">0</b><span data-i18n="mirror.speed"></span></div>
+        <div class="stat"><b id="sBlinks">0</b><span data-i18n="mirror.blinks"></span></div>
+        <div class="stat"><b id="sValues">0</b><span data-i18n="mirror.values"></span></div>
+      </div>
+      <div class="local"><span aria-hidden="true">●</span><span data-i18n="mirror.local"></span></div>
+      <div id="idleRow" class="row">
+        <button class="btn primary" id="btnRecord" data-i18n="mirror.record" disabled></button>
+        <button class="btn" id="btnHeadset" style="flex:0 0 auto"></button>
+      </div>
+      <div id="recRow" hidden>
+        <div class="rec-label" data-i18n="mirror.recording"></div>
+        <div class="rec-bar"><i id="recFill"></i></div>
+        <div class="row"><button class="btn" id="btnCancel" data-i18n="mirror.cancel"></button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="center-msg" id="noface" hidden><div class="box" data-i18n="mirror.noface"></div></div>
+
+  <div class="modal" id="sigModal" hidden role="dialog" aria-modal="true" aria-labelledby="sigTitle">
+    <div class="inner">
+      <h2 id="sigTitle"></h2>
+      <div class="sub" id="sigSub"></div>
+      <div class="sig-cards" id="sigCards"></div>
+      <div class="result" id="cmpResult" hidden>
+        <div class="score" id="cmpScore"></div>
+        <div class="label" id="cmpLabel"></div>
+        <div class="split"><span id="cmpMotion"></span><span id="cmpShape"></span></div>
+      </div>
+      <div class="feat" id="sigFeat"></div>
+      <p class="explain" id="sigExplain"></p>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn primary" id="btnAgain"></button>
+        <button class="btn" id="btnSave" data-i18n="sig.save"></button>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnClear" data-i18n="sig.clear"></button>
+        <button class="btn" id="btnClose" data-i18n="sig.close"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover" id="intro">
+    <div class="card">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#111a33" stroke="#22d3ee" stroke-width="4"/><ellipse cx="100" cy="112" rx="50" ry="62" fill="#f1c9a5"/><rect x="38" y="78" width="124" height="52" rx="20" fill="#e9eef7"/><rect x="48" y="88" width="104" height="32" rx="12" fill="#0c1226"/><rect x="92" y="90" width="6" height="28" fill="#22d3ee"/><path d="M78 152 Q100 168 122 152" stroke="#7a4a36" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <h1 data-i18n="mirror.intro.title"></h1>
+      <p data-i18n="mirror.intro.body"></p>
+      <div class="note"><span aria-hidden="true">●</span><span data-i18n="mirror.intro.privacy"></span></div>
+      <div class="stack">
+        <button class="btn primary block" id="btnStart" data-i18n="mirror.intro.start"></button>
+        <a class="btn block" href="index.html" data-i18n="nav.home"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover" id="loading" hidden>
+    <div class="card"><div class="spinner" aria-hidden="true"></div><p id="loadingText" role="status"></p></div>
+  </div>
+
+  <div class="cover" id="error" hidden role="alert">
+    <div class="card">
+      <h1 data-i18n="err.title"></h1>
+      <p id="errorText"></p>
+      <div class="stack">
+        <button class="btn primary block" id="btnRetry" data-i18n="err.retry"></button>
+        <a class="btn block" href="index.html" data-i18n="nav.home"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+  <script type="module" src="src/face-mode.js"></script>
+</body>
+</html>

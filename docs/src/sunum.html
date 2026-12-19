@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>MahremAR sunumu</title>
+<style>
+@page { size: 338.67mm 190.5mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #f1f5ff; }
+.s { width: 338.67mm; height: 190.5mm; padding: 16mm 20mm; background: #0b1020; page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.s::after { content: "MahremAR"; position: absolute; right: 20mm; bottom: 9mm; font-size: 10pt; color: #64748b; font-weight: 700; }
+.n { position: absolute; left: 20mm; bottom: 9mm; font-size: 10pt; color: #64748b; }
+h1 { font-size: 34pt; margin: 0 0 6mm; letter-spacing: -0.02em; line-height: 1.1; }
+h1 b, .hl { color: #22d3ee; }
+h2 { font-size: 15pt; color: #22d3ee; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.06em; }
+p, li { font-size: 16pt; line-height: 1.42; color: #dbe4ff; margin: 0 0 3mm; }
+ul { margin: 0; padding-left: 7mm; }
+.cols { display: flex; gap: 12mm; flex: 1; align-items: center; min-height: 0; }
+.cols > div { flex: 1; min-width: 0; }
+.shots { display: flex; gap: 5mm; justify-content: center; align-items: center; height: 100%; }
+.shots img { height: 128mm; border-radius: 5mm; border: 0.6mm solid #334155; }
+.cover { justify-content: center; background: radial-gradient(circle at 78% 30%, #17306a, #0b1020 65%); }
+.cover h1 { font-size: 60pt; }
+.cover p { font-size: 20pt; max-width: 200mm; }
+.meta { margin-top: 10mm; font-size: 13pt; color: #94a3b8; }
+.big { font-size: 54pt; font-weight: 800; color: #22d3ee; line-height: 1; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; flex: 1; align-items: center; }
+.cards img { width: 100%; border-radius: 3mm; }
+table { border-collapse: collapse; width: 100%; font-size: 14pt; }
+th, td { text-align: left; padding: 2.4mm 3mm; border-bottom: 0.3mm solid #334155; color: #dbe4ff; }
+th { color: #22d3ee; }
+.ok { color: #4ade80; font-weight: 700; }
+.box { border: 0.5mm solid #334155; border-radius: 4mm; padding: 5mm 6mm; background: #111a33; }
+.box p:last-child { margin: 0; }
+</style></head><body>
+
+<section class="s cover">
+  <h2>Sanal Gerçeklik dersi · dönem sonu uygulama projesi</h2>
+  <h1>Mahrem<b>AR</b></h1>
+  <p>VR başlığı senin hakkında ne görüyor? Sanal gerçeklik verisini görünür kılan artırılmış gerçeklik deneyimi.</p>
+  <div class="meta">Batuhan Akdemir · Tokat Gaziosmanpaşa Üniversitesi · MindAR + three.js</div>
+</section>
+
+<section class="s"><div class="n">2</div>
+  <h2>Sorun</h2>
+  <h1>VR başlığı çalışmak için bedeni <b>sürekli ölçer</b></h1>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Baş ve el konumu saniyede onlarca kez ölçülür; bu ölçüm olmadan VR çalışmaz.</li>
+        <li>Kullanıcı bu veriyi görmez, denetleyemez ve çoğu zaman farkında değildir.</li>
+        <li>Ara sınav bildirisi: 34 çalışmanın sentezi bu verinin kişiyi ayırt edebildiğini gösterdi.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="big">%94</div>
+      <p>55.541 kişi arasından doğru kişiyi bulma oranı, yalnızca 100 saniyelik baş ve el hareketiyle.</p>
+      <p style="font-size:11pt;color:#94a3b8">Nair vd. (2023), USENIX Security</p>
+    </div>
+  </div>
+</section>
+
+<section class="s"><div class="n">3</div>
+  <h2>Fikir</h2>
+  <h1>Anlatmak yerine <b>kendi verisiyle göstermek</b></h1>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><span class="hl">Ayna Modu:</span> yüz izleme ile sanal başlık, canlı ölçüm paneli, kişisel hareket imzası.</li>
+        <li><span class="hl">Kart Modu:</span> görüntü izleme ile dört AR kartı; her kart bir veri türünü üç adımda anlatır.</li>
+        <li>Kurulum yok: telefon tarayıcısında açılır.</li>
+        <li>Uygulama anlattığı ilkeye uyar: hiçbir veri cihazdan çıkmaz.</li>
+      </ul>
+    </div>
+    <div><div class="shots"><img src="../img/01-ana-sayfa.png" alt=""></div></div>
+  </div>
+</section>
+
+<section class="s"><div class="n">4</div>
+  <h2>Ayna Modu · yüz izleme</h2>
+  <div class="cols">
+    <div style="flex:0.8">
+      <ul>
+        <li>Sanal başlık yüze oturur ve yüz genişliğine göre ölçeklenir.</li>
+        <li>Üç baş açısı, hız ve göz kırpma canlı gösterilir.</li>
+        <li>10 saniyelik kayıt → yedi ölçü ve beş yüz oranından oluşan imza.</li>
+        <li>İki kayıt karşılaştırılır: "Aynı kişi mi?"</li>
+      </ul>
+    </div>
+    <div style="flex:1.4"><div class="shots"><img src="../img/03-ayna-canli.png" alt=""><img src="../img/05-imza-karti.png" alt=""><img src="../img/05b-karsilastirma.png" alt=""></div></div>
+  </div>
+</section>
+
+<section class="s"><div class="n">5</div>
+  <h2>Kart Modu · görüntü izleme</h2>
+  <div class="cols">
+    <div style="flex:0.8">
+      <ul>
+        <li>Dört özgün kart, tek hedef dosyasında derlendi.</li>
+        <li>Her kartta üç adım: Toplanan → Çıkarılan → Korunma.</li>
+        <li>Kodla üretilen 3B sahneler; dokununca canlanır.</li>
+        <li>Her kartta bir soru, sonunda özet.</li>
+      </ul>
+    </div>
+    <div style="flex:1.4"><div class="shots"><img src="../img/07-kart-2-goz.png" alt=""><img src="../img/07-kart-3-avatar.png" alt=""><img src="../img/08-soru.png" alt=""></div></div>
+  </div>
+</section>
+
+<section class="s"><div class="n">6</div>
+  <h2>AR kartları</h2>
+  <h1>İçerik <b>bildirideki tehdit taksonomisinden</b> gelir</h1>
+  <div class="cards">
+    <img src="../../assets/cards/hareket.png" alt=""><img src="../../assets/cards/goz.png" alt=""><img src="../../assets/cards/avatar.png" alt=""><img src="../../assets/cards/uygulama.png" alt="">
+  </div>
+</section>
+
+<section class="s"><div class="n">7</div>
+  <h2>Teknik yapı</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Bileşen</th><th>Görev</th></tr>
+        <tr><td>MindAR 1.2.5</td><td>Yüz ve görüntü izleme</td></tr>
+        <tr><td>three.js 0.149</td><td>3B çizim, kodla üretilen modeller</td></tr>
+        <tr><td>MediaPipe Face Landmarker</td><td>478 noktalı yüz ağı, ifade katsayıları</td></tr>
+        <tr><td>Statik site</td><td>HTML + CSS + ES modülleri, derleme adımı yok</td></tr>
+      </table>
+    </div>
+    <div>
+      <ul>
+        <li>Tüm kitaplıklar ve model yerel: <span class="hl">0 dış istek</span>.</li>
+        <li>İmza hesabı arayüzden ayrı, saf fonksiyonlar.</li>
+        <li>Kamera hataları beş ayrı durumda açıklanır.</li>
+        <li>Kamerasız gösterim: her cihazda çalışır.</li>
+        <li>Türkçe ve İngilizce arayüz.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s"><div class="n">8</div>
+  <h2>Doğrulama</h2>
+  <h1>Kameralı bir uygulamayı <b>otomatik sınamak</b></h1>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Tür</th><th>Sayı</th><th>Sonuç</th></tr>
+        <tr><td>Birim testi</td><td>15</td><td class="ok">Geçti</td></tr>
+        <tr><td>Uçtan uca (sahte kamera)</td><td>27</td><td class="ok">Geçti</td></tr>
+      </table>
+      <p style="margin-top:6mm">Her uçtan uca test ayrıca denetler: konsol temiz, dış ağ isteği yok.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Chrome'a kamera görüntüsü olarak video verilir.</li>
+        <li>Dört kartın her biri doğru hedef olarak tanınır.</li>
+        <li>Aynı yüz %99–100, farklı yüz %67–68 benzerlik.</li>
+        <li>Testler bir hatayı yakaladı: eksik hedef dosyasında sonsuz bekleme. Düzeltildi.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s"><div class="n">9</div>
+  <h2>Sınırlar ve sonraki adımlar</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Benzerlik ölçüsü gösterim amaçlıdır; eğitilmiş bir sınıflandırıcı değildir.</li>
+        <li>Yüz izleme yalnızca baş yönelimini ölçer; gerçek başlık elleri ve konumu da izler.</li>
+        <li>İzleme modeli nedeniyle uygulama yaklaşık 30 MB.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>WebXR ile gerçek başlıkta denetçi verisinin gösterimi.</li>
+        <li>Gürültü ekleyen "gizli mod"un canlı karşılaştırması.</li>
+        <li>Kullanıcılarla mahremiyet algısı ölçümü: uygulama öncesi ve sonrası.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body></html>

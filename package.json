@@ -1,0 +1,21 @@
+{
+  "name": "mahremar",
+  "version": "1.0.0",
+  "description": "MahremAR: sanal gerçeklik başlıklarının topladığı veriyi görünür kılan web tabanlı artırılmış gerçeklik deneyimi (MindAR + three.js)",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "https": "node scripts/serve.mjs --https",
+    "test": "node --test tests/unit/",
+    "test:e2e": "playwright test",
+    "build:cards": "node scripts/build-cards.mjs",
+    "build:targets": "node scripts/build-targets.mjs",
+    "build:fixtures": "node scripts/build-fixtures.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
