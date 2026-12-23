@@ -145,7 +145,7 @@ Otomatik testler masaüstü Chrome'da, sahte kamera görüntüsüyle yapılmış
 
 | Cihaz ve tarayıcı | Ayna Modu | Kart Modu (basılı kart) | Kart Modu (ekrandan kart) | Not |
 |---|---|---|---|---|
-| iPhone 15, Chrome (iOS) | Çalıştı | Denenmedi | Çalıştı, dört kart da tanındı | Aynı kişinin iki kaydı %75 benzerlik verdi ("büyük olasılıkla aynı kişi") |
+| iPhone 15, Chrome (iOS) | Çalıştı | Çalıştı | Çalıştı, dört kart da tanındı | Aynı kişinin iki kaydı %75 benzerlik verdi ("büyük olasılıkla aynı kişi") |
 
 Gerçek kamerada aynı kişinin iki kaydı arasındaki benzerlik (%75), sahte kamerayla elde edilen %99–100'den düşüktür. Bunun nedeni, gerçek kullanımda baş hareketinin iki kayıtta birebir aynı olmaması ve ışık ile kamera açısının değişmesidir; sonuç yine "aynı kişi" eşiğinin içinde kalmıştır. iOS'ta Chrome, Safari ile aynı WebKit motorunu kullandığından bu deneme iOS Safari için de büyük ölçüde geçerlidir.
 
